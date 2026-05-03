@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Huggi Hotel - Experience Royal Luxury in the Heart of the Desert. Book your premium stay with elegant rooms, fine dining, and exclusive desert experiences.">
+    <title>Huggi Hotel - Royal Luxury in the Desert</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Lightbox -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    
+    <style>
+        :root {
+            --gold: #C5A47E;
+            --violet: #8B5CF6;
+            --lavender: #C4B5FD;
+            --dark-violet: #6B46C1;
+            --white: #FFFFFF;
+            --beige: #F8F4E6;
+            --dark: #1a1a1a;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--beige) 0%, #f5f5f5 100%);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--violet), var(--lavender));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.98);
+            box-shadow: var(--shadow);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold), var(--violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--violet);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, var(--gold), var(--violet));
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--violet));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--violet), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Booking Section */
+        .booking {
+            background: linear-gradient(135deg, var(--violet), var(--lavender));
+            color: white;
+            margin: 50px 0;
+            border-radius: 20px;
+            padding: 3rem;
+            background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            align-items: end;
+        }
+
+        .booking-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .booking-group label {
+            font-weight: 500;
+        }
+
+        .booking-group input,
+        .booking-group select {
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--gold), var(--violet));
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Rooms Section */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .room-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .room-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .room-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--violet), var(--lavender));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .room-card:hover .room-image::after {
+            opacity: 0.7;
+        }
+
+        .room-content {
+            padding: 2rem;
+        }
+
+        .room-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 0.5rem 0;
+        }
+
+        /* Dining Section */
+        .dining {
+            background: linear-gradient(135deg, var(--beige), white);
+        }
+        .dining-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dining-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dining-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .dining-card.multi::before {
+            background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80');
+        }
+
+        .dining-card.traditional::before {
+            background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+        }
+
+        .dining-card.bar::before {
+            background-image: url('https://images.unsplash.com/photo-1571847140472-d9e7b4a2ab54?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+        }
+
+        .dining-card-content {
+            position: relative;
+            z-index: 1;
+            background: rgba(255,255,255,0.95);
+            padding: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .dining-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--violet), var(--lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        /* Facilities */
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .facility-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facility-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+
+        .facility-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .facility-icon {
+            font-size: 3rem;
+            color: var(--violet);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Offers Section */
+        .offers {
+            background: linear-gradient(135deg, var(--lavender), var(--beige));
+        }
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .offer-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .offer-content {
+            padding: 2rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, var(--violet), var(--lavender));
+        }
+        .testimonial-slider {
+            display: flex;
+            overflow: hidden;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 220px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial {
+            min-width: 100%;
+            padding: 2.5rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: transform 0.5s ease;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+
+        .testimonial.testimonial-1::before {
+            background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+        }
+
+        .testimonial.testimonial-2::before {
+            background-image: url('https://images.unsplash.com/photo-1574169208507-84376144848b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+        }
+
+        .testimonial.testimonial-3::before {
+            background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80');
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .map-container {
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 2px solid var(--lavender);
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--violet);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            width: 50px;
+            height: 50px;
+            background: var(--violet);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.7);
+            animation: modalPop 0.3s ease forwards;
+        }
+
+        @keyframes modalPop {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--beige);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--violet);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Huggi Hotel</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#booking">Book Now</a></li>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#dining">Dining</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Experience Royal Luxury in the Heart of the Desert</h1>
+            <p>Indulge in unparalleled elegance at Huggi Hotel</p>
+            <a href="#booking" class="cta-button">Book Your Escape</a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking" data-aos="fade-up">
+        <h2 class="section-title" style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Book Your Stay</h2>
+        <div class="booking-grid">
+            <div class="booking-group">
+                <label>Check-in Date</label>
+                <input type="date" id="checkin">
+            </div>
+            <div class="booking-group">
+                <label>Check-out Date</label>
+                <input type="date" id="checkout">
+            </div>
+            <div class="booking-group">
+                <label>Guests</label>
+                <select>
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4+ Guests</option>
+                </select>
+            </div>
+            <div class="booking-group">
+                <label>Room Type</label>
+                <select>
+                    <option>Deluxe Room</option>
+                    <option>Luxury Suite</option>
+                    <option>Royal Violet Suite</option>
+                    <option>Presidential Suite</option>
+                </select>
+            </div>
+            <button class="check-btn" onclick="checkAvailability()">Check Availability</button>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" data-aos="fade-up">
+        <h2 class="section-title">Rooms & Suites</h2>
+        <div class="rooms-grid">
+            <div class="room-card">
+                <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+                <div class="room-content">
+                    <h3>Deluxe Room</h3>
+                    <div class="room-price">$250<span>/night</span></div>
+                    <p>Experience comfort with modern amenities and stunning desert views.</p>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">View Details</button>
+                </div>
+            </div>
+            <div class="room-card">
+                <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80')"></div>
+                <div class="room-content">
+                    <h3>Royal Violet Suite</h3>
+                    <div class="room-price">$450<span>/night</span></div>
+                    <p>Luxurious suite with violet and gold accents, private terrace.</p>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">View Details</button>
+                </div>
+            </div>
+            <div class="room-card">
+                <div class="room-image" style="background-image: url('https://images.unsplash.com/photo-1578683015141-3999520f6f03?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+                <div class="room-content">
+                    <h3>Luxury Suite</h3>
+                    <div class="room-price">$380<span>/night</span></div>
+                    <p>Spacious suite with jacuzzi and panoramic desert views.</p>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dining Section -->
+    <section id="dining" class="dining" data-aos="fade-up">
+        <h2 class="section-title">Dining Experiences</h2>
+        <div class="dining-grid">
+            <div class="dining-card multi">
+                <div class="dining-card-content">
+                    <div class="dining-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Multi-Cuisine Restaurant</h3>
+                    <p>World-class cuisine from around the globe in an elegant setting.</p>
+                </div>
+            </div>
+            <div class="dining-card traditional">
+                <div class="dining-card-content">
+                    <div class="dining-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Violet Lounge</h3>
+                    <p>Traditional local flavors with a modern twist in our signature lounge.</p>
+                </div>
+            </div>
+            <div class="dining-card bar">
+                <div class="dining-card-content">
+                    <div class="dining-icon">
+                        <i class="fas fa-cocktail"></i>
+                    </div>
+                    <h3>Desert Bar</h3>
+                    <p>Premium cocktails and live music under the starlit desert sky.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" data-aos="fade-up">
+        <h2 class="section-title">Facilities & Amenities</h2>
+        <div class="facilities-grid">
+            <div class="facility-item" style="background-image: linear-gradient(rgba(139,92,246,0.1), rgba(196,181,253,0.1)), url('https://images.unsplash.com/photo-1558618047-3c8c76bbb17e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="facility-icon"><i class="fas fa-spa"></i></div>
+                <h4>Spa & Wellness</h4>
+            </div>
+            <div class="facility-item" style="background-image: linear-gradient(rgba(139,92,246,0.1), rgba(196,181,253,0.1)), url('https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="facility-icon"><i class="fas fa-swimming-pool"></i></div>
+                <h4>Swimming Pool</h4>
+            </div>
+            <div class="facility-item" style="background-image: linear-gradient(rgba(139,92,246,0.1), rgba(196,181,253,0.1)), url('https://images.unsplash.com/photo-1581578731548-81b823278824?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="facility-icon"><i class="fas fa-wifi"></i></div>
+                <h4>Free Wi-Fi</h4>
+            </div>
+            <div class="facility-item" style="background-image: linear-gradient(rgba(139,92,246,0.1), rgba(196,181,253,0.1)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="facility-icon"><i class="fas fa-dumbbell"></i></div>
+                <h4>Fitness Center</h4>
+            </div>
+            <div class="facility-item" style="background-image: linear-gradient(rgba(139,92,246,0.1), rgba(196,181,253,0.1)), url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="facility-icon"><i class="fas fa-parking"></i></div>
+                <h4>Parking</h4>
+            </div>
+            <div class="facility-item" style="background-image: linear-gradient(rgba(139,92,246,0.1), rgba(196,181,253,0.1)), url('https://images.unsplash.com/photo-1584464495-cd2dfcb477c6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="facility-icon"><i class="fas fa-concierge-bell"></i></div>
+                <h4>Room Service</h4>
+            </div>
+            <div class="facility-item" style="background-image: linear-gradient(rgba(139,92,246,0.1), rgba(196,181,253,0.1)), url('https://images.unsplash.com/photo-1517457373958-b7bdd4587206?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+                <div class="facility-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h4>Event Hall</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="offers" data-aos="fade-up">
+        <h2 class="section-title">Special Offers</h2>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+                <div class="offer-content">
+                    <h3>Seasonal Discount</h3>
+                    <p>25% off all room bookings for winter season</p>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">Book Now</button>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-image" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+                <div class="offer-content">
+                    <h3>Honeymoon Package</h3>
+                    <p>Royal Violet Suite + spa + dinner for 3 nights</p>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">Book Now</button>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-image" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+                <div class="offer-content">
+                    <h3>Family Package</h3>
+                    <p>Family suite + kids activities + desert safari</p>
+                    <button class="cta-button" style="width: 100%; margin-top: 1rem;">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials" data-aos="fade-up">
+        <h2 class="section-title" style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Guest Reviews</h2>
+        <div class="testimonial-slider">
+            <div class="testimonial testimonial-1">
+                <div class="stars">★★★★★</div>
+                <p>"Absolutely breathtaking! The Royal Violet Suite was pure luxury. Best hotel experience ever."</p>
+                <strong>- Sarah Johnson</strong>
+            </div>
+            <div class="testimonial testimonial-2">
+                <div class="stars">★★★★★</div>
+                <p>"Violet Lounge dinner was magical under the stars. Service was impeccable."</p>
+                <strong>- Michael Chen</strong>
+            </div>
+            <div class="testimonial testimonial-3">
+                <div class="stars">★★★★★</div>
+                <p>"Perfect family getaway. Kids loved the pool and desert safari. Highly recommend!"</p>
+                <strong>- Emily Rodriguez</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" style="background: var(--beige);" data-aos="fade-up">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid">
+            <a href="https://images.unsplash.com/photo-1578683015141-3999520f6f03?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" data-lightbox="gallery" data-title="Royal Violet Suite">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1578683015141-3999520f6f03?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+            </a>
+            <a href="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" data-lightbox="gallery" data-title="Dining Experience">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80')"></div>
+            </a>
+            <a href="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" data-lightbox="gallery" data-title="Hotel Exterior">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+            </a>
+            <a href="https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" data-lightbox="gallery" data-title="Pool Area">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+            </a>
+            <a href="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" data-lightbox="gallery" data-title="Deluxe Room">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')"></div>
+            </a>
+            <a href="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80" data-lightbox="gallery" data-title="Luxury Suite">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80')"></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" data-aos="fade-up">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-grid">
+            <div>
+                <iframe class="map-container" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.8354345098634!2d144.9537363153169!3d-37.81627997975195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ4JzU4LjYiUyAxNDTCsDU3JzEzLjUiRQ!5e0!3m2!1sen!2sus!4v1635782345678" allowfullscreen="" loading="lazy"></iframe>
+                <div style="margin-top: 1rem; padding: 1.5rem; background: white; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h4><i class="fas fa-map-marker-alt"></i> Heart of the Desert</h4>
+                    <p>Dubai Desert, UAE</p>
+                    <p><i class="fas fa-phone"></i> +971 4 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@huggi.com</p>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="submitContact(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--violet); margin-bottom: 1rem;"></i>
+            <h2>Booking Confirmed!</h2>
+            <p>Your reservation has been successfully confirmed. We look forward to welcoming you to Huggi Hotel.</p>
+            <button class="cta-button" onclick="closeModal()" style="margin-top: 1rem;">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>Huggi Hotel</h4>
+                <p>Experience royal luxury in the heart of the desert. Where elegance meets the extraordinary.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul style="list-style: none;">
+                    <li><a href="#" style="color: white; text-decoration: none;">Rooms</a></li>
+                    <li><a href="#" style="color: white; text-decoration: none;">Dining</a></li>
+                    <li><a href="#" style="color: white; text-decoration: none;">Facilities</a></li>
+                    <li><a href="#" style="color: white; text-decoration: none;">Gallery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Newsletter</h4>
+                <p>Subscribe for exclusive offers and updates</p>
+                <input type="email" placeholder="Your email" style="padding: 0.8rem; border-radius: 25px; border: none; width: 100%; margin-bottom: 1rem;">
+                <button class="cta-button" style="width: 100%; padding: 0.8rem;">Subscribe</button>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #444; color: #aaa;">
+            <p>&copy; 2024 Huggi Hotel. All rights reserved. | Designed with ❤️ for luxury experiences.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    
+    <script>
+        // Loading Spinner
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Booking Simulation
+        function checkAvailability() {
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Contact Form
+        function submitContact(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        }
+
+        // AOS Initialization
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Testimonial Slider
+        let testimonialIndex = 0;
+        const testimonials = document.querySelectorAll('.testimonial');
+        
+        setInterval(() => {
+            testimonials.forEach((t, i) => {
+                t.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+            });
+            testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+        }, 5000);
+
+        // Date inputs
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkin').min = today;
+        document.getElementById('checkout').min = today;
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe room cards
+        document.querySelectorAll('.room-card, .offer-card, .dining-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
